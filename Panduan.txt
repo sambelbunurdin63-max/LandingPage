@@ -1,0 +1,50 @@
+SAMBEL BU NURDIN
+Panduan landing page
+
+MEMBUKA HALAMAN
+Ekstrak ZIP terlebih dahulu. Klik dua kali index.html. Semua gambar dan font
+tersimpan di folder assets. Halaman tetap berfungsi tanpa ID pixel.
+
+Untuk menggunakannya sebagai tujuan iklan, unggah index.html, tampilan.css,
+semua file .js dan folder assets ke hosting publik dengan HTTPS. Biarkan
+struktur folder tetap sama. Buka alamat publik di ponsel tanpa login dan
+pastikan ketiga tombol menuju produk atau toko yang benar.
+
+TIGA TAUTAN TOKO
+Buka index.html di editor teks bila ingin mengganti tautan toko.
+Cari data-marketplace, lalu ganti alamat pada href di tautan yang sesuai.
+Tombol pada rincian varian menggunakan alamat toko yang sama. Pelanggan
+memilih varian dan menyelesaikan pesanan langsung di marketplace.
+
+FOTO DAN LOGO
+Gambar disusun ulang berdasarkan lampiran. Periksa detail tulisan dan warna
+kemasan sebelum memasang iklan. Ganti gambar di folder assets jika diperlukan.
+Foto per varian memakai format WebP persegi, sedangkan logo dan sajian utama
+berlatar transparan. Perbarui kedua ukuran sajian jika mengganti gambar utama.
+
+MEMASANG PIXEL DI KEMUDIAN HARI
+1. Buat pixel melalui Events Manager di Meta atau TikTok.
+2. Buka pengaturan.js di editor teks. Masukkan ID di antara dua tanda kutip
+   setelah metaPixelId atau tiktokPixelId. Biarkan kosong jika tidak digunakan.
+   Hanya gunakan ID publik. Jangan masukkan kata sandi atau access token.
+3. Simpan dan unggah ulang pengaturan.js ke hosting yang digunakan. Jika
+   halaman masih dikelola di ChatGPT Sites, minta pembaruan situs ini dengan
+   ID pixel lalu terbitkan versi barunya.
+4. Uji di fitur Test Events masing-masing platform. Buka situs di browser baru,
+   pilih Izinkan lalu ketuk satu tombol toko. Periksa event PageView dan
+   MarketplaceClick. Parameter marketplace menunjukkan shopee, tiktok_shop,
+   atau tokopedia. Parameter varian tersedia jika pengunjung membuka detail
+   produk sebelum mengeklik tautan toko di sana.
+5. Coba Tolak pada sesi baru. Tombol tetap bisa dibuka tanpa pemuatan pixel.
+   Pengunjung dapat mengubah persetujuan lewat Privasi iklan di bagian bawah.
+
+Klik ke toko menunjukkan minat pengunjung. Pembelian yang sudah dibayar hanya
+dapat dikonfirmasi dari data atau integrasi marketplace. Pemblokir iklan,
+pembatasan browser, pengaturan hosting, dan penolakan izin dapat membatasi
+jumlah kunjungan atau klik yang tercatat.
+
+PLUGIN
+Tidak perlu plugin untuk memakai pixel di halaman ini. Jika suatu saat halaman
+dipindahkan ke WordPress dan pixel dipasang lewat plugin, hindari memasang ID
+yang sama dua kali agar pengukuran tidak ganda. Atur event klik dan persetujuan
+pengunjung pada plugin tersebut.

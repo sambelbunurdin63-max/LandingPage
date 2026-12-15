@@ -1,0 +1,290 @@
+@font-face{font-family:Fraunces;src:url(assets/fraunces.ttf) format('truetype');font-weight:900;font-display:swap}
+@font-face{font-family:Nunito;src:url(assets/nunito-sans.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{
+  --paper:#fff8e9;
+  --ink:#401d11;
+  --copy:#5b4033;
+  --red:#cc2918;
+  --yellow:#ffbc18;
+  --white:#fffefa;
+  --hair:#eadac4;
+  --bar:5.5rem;
+  --wrap:75rem;
+  --display:Fraunces,Georgia,serif;
+  font-family:Nunito,Arial,sans-serif;
+  color:var(--ink);
+  font-weight:600;
+  background:var(--white);
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--bar) + 1rem);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,a,summary{color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+svg,img{display:block;max-width:100%}
+img{height:auto}
+[hidden]{display:none!important}
+.defs{position:absolute;height:0;width:0}
+:focus-visible{outline:3px solid #186da5;outline-offset:5px}
+.wrap{width:min(87%,var(--wrap));margin-inline:auto}
+.top{
+  background:var(--paper);position:sticky;top:0;z-index:10;
+  border-bottom:1px solid rgba(113,58,18,.11);
+}
+.bar,.brand,nav,.buy,.shop,footer,.menu{display:flex;align-items:center}
+.bar{min-height:var(--bar);justify-content:space-between;gap:1rem}
+.brand{gap:.72rem;font:900 1.46rem/1 var(--display);letter-spacing:-.045em;white-space:nowrap}
+.brand img{width:4.25rem}
+.brand span span{color:var(--red)}
+nav{gap:clamp(1.5rem,3.1vw,3rem);font-weight:800;font-size:1.04rem;margin-right:clamp(2rem,6vw,5.6rem)}
+nav a{position:relative;padding:.75rem 0;transition:color .16s}
+nav a[aria-current],nav a:hover{color:var(--red)}
+nav a[aria-current]:after{content:"";height:3px;background:var(--red);position:absolute;left:8%;right:8%;bottom:3px;border-radius:2rem}
+.buy,.shop{font-weight:900;color:white;gap:.6rem;justify-content:center;transition:transform .18s ease,filter .18s,box-shadow .18s}
+.buy{background:var(--red);padding:.85rem 1.5rem;line-height:1.3;border-radius:3rem;font-size:1.03rem}
+.buy svg{width:1.3rem;height:1.3rem}
+.menu{display:none}
+.hero{background:radial-gradient(ellipse 57% 90% at 80% 56%,#ffedc7 0%,transparent 82%),var(--paper);position:relative;isolation:isolate;overflow:hidden}
+.hero-grid{
+  display:grid;
+  grid-template-columns:48% 50%;
+  grid-template-areas:"pitch food" "order food";
+  grid-template-rows:auto auto;
+  justify-content:space-between;
+  padding-top:clamp(2.8rem,3.95vw,4rem);
+  padding-bottom:clamp(4.1rem,5.15vw,5.5rem);
+}
+.pitch{grid-area:pitch;align-self:end;position:relative;z-index:1}
+h1,.section-title,.detail-copy h2{font:900 1rem/1.055 var(--display);letter-spacing:-.042em}
+h1{font-size:clamp(2rem,4.99vw,4.31rem);width:max-content;max-width:104%}
+h1 span{color:var(--red);position:relative;display:inline-block}
+.underline{width:100%;position:absolute;left:.01em;bottom:-.165em;height:.23em;z-index:-1;transform:rotate(-1deg)}
+.pitch p{color:var(--copy);font-size:clamp(1.125rem,1.43vw,1.25rem);line-height:1.6;max-width:26em;margin-top:1.64em;text-wrap:pretty}
+.order{grid-area:order;align-self:start;margin-top:2rem;max-width:33.9rem}
+.shop-label{font-size:1.075rem;font-weight:850;display:flex;align-items:center;gap:1.05rem;margin-bottom:.8rem}
+.shop-label:after{content:"";height:1px;background:#e6cda9;flex:1}
+.shops{display:flex;gap:.82rem;align-items:stretch}
+.shop{
+  background:var(--brand);min-height:3.63rem;flex:1 0 auto;letter-spacing:-.018em;
+  padding:.75rem .88rem;border-radius:1rem;font-size:clamp(1rem,1.29vw,1.125rem);gap:.55rem;
+  box-shadow:0 5px 12px color-mix(in srgb,var(--brand) 13%,transparent);
+}
+.shop svg{width:1.64em;height:1.64em}
+[data-marketplace=shopee]{--brand:#d83a10}
+[data-marketplace=tiktok_shop]{--brand:#181615}
+[data-marketplace=tokopedia]{--brand:#09813f}
+.food{grid-area:food;position:relative;align-self:center;pointer-events:none;isolation:isolate;margin:0 -2.5% 0 1.5%;transform:translateY(.5%)}
+.halo{position:absolute;inset:3% 4% -3%;border-radius:50%;background:radial-gradient(ellipse at 52% 73%,#a54613b8 2%,#c06c2470 35%,transparent 69%);filter:blur(18px)}
+.platter{position:relative;width:100%;filter:drop-shadow(0 14px 8px #7e3a1926) drop-shadow(0 6px 3px #8e410c1a)}
+.pop{position:absolute;left:-2%;top:1%;width:10.5%;height:14%;transform:rotate(9deg);color:var(--red)}
+.seal{position:absolute;right:-3.6%;top:-3.6%;width:20.4%;aspect-ratio:1;transform:rotate(12deg);display:grid;place-items:center;filter:drop-shadow(0 4px 3px #853d0c2b)}
+.seal-base{position:absolute;inset:0;width:100%;height:100%;fill:var(--yellow)}
+.seal>span{position:relative;text-align:center;display:block;font:900 min(1.55vw,1.325rem)/1.12 var(--display);letter-spacing:-.02em}
+.seal strong{display:block;font-size:1.42em;letter-spacing:-.035em}
+.leaf,.chili{position:absolute;mix-blend-mode:multiply}
+.leaf{width:12%;left:4%;bottom:-1%;transform:rotate(93deg);filter:drop-shadow(-3px 1px 3px #5f3a1733)}
+.chili{width:22%;right:-6.5%;bottom:4%;transform:rotate(-25deg);filter:drop-shadow(0 5px 4px #9c390b27)}
+.wave{position:absolute;bottom:-1px;width:100%;height:clamp(1.8rem,3.5vw,3.4rem);color:var(--white);z-index:-1}
+.variants{padding-block:clamp(1rem,1.4vw,1.65rem) 4.5rem}
+.section-title{display:flex;align-items:center;justify-content:center;gap:.4em;font-size:clamp(2.25rem,3.3vw,3rem);text-align:center}
+.section-title em{color:var(--red);font-style:normal}
+.section-title svg{width:.74em;height:.74em;color:var(--red);transform:rotate(-11deg)}
+.section-title svg:last-child{transform:scaleX(-1) rotate(-11deg)}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.8rem,1.5vw,1.4rem);margin-top:1.95rem}
+.product{display:flex;flex-direction:column;text-align:left;border-radius:1.4rem;overflow:hidden;background:white;box-shadow:0 5px 17px #602f100d,0 0 0 1px #4e2d1514;transition:transform .2s,box-shadow .2s}
+.product img{width:100%;aspect-ratio:1;object-fit:cover}
+.info{padding:1rem;display:flex;flex-direction:column;align-self:stretch;flex:1;gap:1rem;justify-content:space-between}
+.info strong{font-size:1.13rem;font-weight:900;line-height:1.3;letter-spacing:-.02em;text-wrap:pretty}
+.info span{font-size:.94rem;color:var(--copy);display:flex;align-items:center;justify-content:space-between}
+.info span:after,.answers summary:after{content:"";display:block;width:2rem;height:2rem;flex-shrink:0;background:linear-gradient(var(--red) 0 0) center/43% 2px no-repeat,linear-gradient(var(--red) 0 0) center/2px 43% no-repeat,#fff1df;border-radius:50%}
+.faq{background:var(--paper);padding-block:4rem 5rem}
+.answers{max-width:47rem;margin:2rem auto 0}
+.answers details{border-bottom:1px solid var(--hair)}
+.answers summary{padding:1.2rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:1.15rem;list-style:none;font-weight:800}
+.answers summary::-webkit-details-marker{display:none}
+.answers summary:after{background-color:transparent;transition:transform .2s}
+.answers [open] summary:after{transform:rotate(45deg)}
+.answers p{padding:0 2.5rem 1.4rem 0;font-size:1.07rem;line-height:1.65;color:var(--copy)}
+.answers a,#pengaturan-privasi{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+footer{min-height:7rem;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:1.4rem 0}
+footer .brand{font-size:1.23rem}
+footer .brand img{width:3.4rem}
+footer>span{font-weight:800;color:var(--copy)}
+footer b{color:var(--red);padding-inline:.18rem}
+@media(hover:hover){
+  .shop:hover,.buy:hover{transform:translateY(-3px);filter:brightness(.94);box-shadow:0 7px 15px #4c230b21}
+  .product:hover{transform:translateY(-5px);box-shadow:0 9px 25px #602f101f,0 0 0 1px #c96b3438}
+  .product:hover strong,summary:hover{color:var(--red)}
+}
+.shop:active,.buy:active,.product:active{transform:scale(.98)}
+
+/* Rincian produk dan pilihan toko */
+html:has(dialog[open]){overflow:hidden}
+dialog{
+  width:min(42rem,92vw);max-width:none;max-height:90vh;max-height:90dvh;
+  padding:0;border:0;background:var(--white);color:var(--ink);border-radius:1.75rem;
+  box-shadow:0 30px 100px #32160233;overscroll-behavior:contain
+}
+dialog::backdrop{background:#27100687;backdrop-filter:blur(4px)}
+.dialog-content{display:grid;gap:1.5rem;grid-template-columns:38% 1fr;padding:2rem;align-items:center}
+.close{position:absolute;right:.75rem;top:.75rem;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff4e5;display:grid;place-items:center}
+.close svg{width:1.25rem}
+.close:hover{color:var(--red)}
+.detail-photo{border-radius:1rem;width:100%}
+.detail-copy h2{font-size:2rem;padding-right:1.5rem;line-height:1.1}
+.weight{display:inline-block;color:var(--red);font-weight:800;margin-top:.65rem}
+.detail-copy p{margin-top:.7rem;font-size:1.05rem;line-height:1.5;color:var(--copy)}
+.choose{grid-column:1/-1}
+.stores-only{width:min(26rem,92vw)}
+.stores-only .dialog-content{display:block;padding:2.5rem 2rem 2rem}
+.stores-only .choose{margin-top:1.4rem}
+.stores-only .weight,.stores-only .detail-photo,.stores-only .shop-label{display:none}
+.stores-only .shops{flex-direction:column}
+#izin-piksel{position:fixed;z-index:20;inset:auto 1rem 1rem;max-width:44rem;margin:auto;display:flex;align-items:center;gap:.65rem;padding:1.25rem;border-radius:1.25rem;background:white;box-shadow:0 8px 38px #4b230b36;border:1px solid var(--hair);line-height:1.45}
+#izin-piksel button{padding:.7rem 1rem;background:var(--paper);border:1px solid #dfc4a9;border-radius:2rem;font-weight:800}
+#izin-piksel #izinkan{background:var(--red);color:white;border-color:var(--red)}
+
+/* Laptop dan tablet */
+@media(max-width:74rem){
+  .wrap{width:90%}
+  .hero-grid{grid-template-columns:49% 48%}
+  h1{font-size:5.2vw}
+  .shops{gap:.6rem}
+  .shop{padding:.68rem .72rem;gap:.45rem;min-height:3.3rem}
+  .pitch p{max-width:24em}
+  .order{margin-top:1.55rem}
+  .food{margin-right:-1%}
+  .seal{right:-3%}
+  nav{margin-right:1.8rem;gap:2rem}
+  .info{padding:.85rem}
+  .info strong{font-size:1.06rem}
+}
+@media(max-width:63rem){
+  :root{--bar:5rem}
+  .wrap{width:92%}
+  .brand{font-size:1.25rem;gap:.5rem}
+  .brand img{width:3.65rem}
+  nav{gap:1.25rem;font-size:1rem;margin-right:0}
+  .buy{padding:.8rem 1.15rem;font-size:1rem}
+  .hero-grid{grid-template-columns:51% 46%;padding-top:3.3rem;padding-bottom:4.5rem}
+  h1{font-size:5.54vw}
+  .pitch p{font-size:1.0625rem;margin-top:1.45em}
+  .info{padding:.75rem}
+  .shop{padding:.75rem .55rem;gap:.36rem;min-height:3.25rem;font-size:1rem}
+  .shop svg{width:1.36em;height:1.36em}
+  .hero .shops{gap:.48rem}
+  .products{gap:1rem}
+  .product{border-radius:1rem}
+  .section-title{font-size:2.35rem}
+  .variants{padding-block:1.5rem 3rem}
+}
+@media(min-width:47.5625rem) and (max-width:55rem){
+  h1{font-size:5.35vw}
+  .hero-grid{grid-template-columns:49% 49%;grid-template-areas:"pitch food" "order order";padding-top:2.6rem}
+  .pitch{align-self:center}
+  .order{margin-top:2rem;width:75%;max-width:35rem;justify-self:center}
+  .order .shop-label:before,.order .shop-label:after{content:"";height:1px;background:#e6cda9;flex:1}
+  .hero .shops{gap:.8rem}
+  .product .info strong{font-size:1rem}
+  .products{gap:.65rem}
+  .info{padding:.75rem}
+  .brand{font-size:1.14rem}
+  .brand img{width:3.25rem}
+  .buy{padding:.7rem 1rem}
+  nav{gap:1rem;font-size:.94rem}
+  .bar{gap:.65rem}
+}
+/* Ponsel */
+@media(max-width:47.5rem){
+  :root{--bar:4.6rem}
+  .wrap{width:min(91%,34rem)}
+  .bar{justify-content:flex-start;gap:.68rem}
+  .brand img{width:3.4rem}
+  .brand{font-size:1.12rem}
+  .bar .buy{margin-left:auto;padding:.68rem .94rem;font-size:.96rem;gap:.35rem}
+  .bar .buy svg{width:1.1rem;height:1.1rem}
+  .menu{display:grid;place-items:center;width:2.5rem;height:2.75rem;margin-right:-.36rem}
+  .menu svg{width:1.55rem;height:1.55rem}
+  .menu[aria-expanded=true]{color:var(--red)}
+  nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:var(--paper);box-shadow:0 12px 12px #65330b12;padding-block:.5rem 1.25rem;border-top:1px solid var(--hair)}
+  nav.visible{display:flex}
+  nav a{padding:.9rem 1rem}
+  nav a[aria-current]:after{display:none}
+  .hero{background:radial-gradient(ellipse 70% 52% at 54% 53%,#ffedc7,transparent 95%),var(--paper)}
+  .hero-grid{grid-template-columns:100%;grid-template-rows:unset;grid-template-areas:"pitch" "food" "order";padding-block:2rem 3.4rem;text-align:center;justify-items:center;row-gap:1.55rem}
+  .pitch{display:contents}
+  h1{grid-row:1;grid-column:1;font-size:min(10.2vw,3.5rem);line-height:1.09;z-index:1;position:relative}
+  .pitch p{grid-column:1;grid-row:2;max-width:24em;font-size:1.04rem;margin:0 0 -.2rem;line-height:1.5}
+  .food{grid-row:3;width:min(79vw,20rem);margin:0;transform:none}
+  .halo{filter:blur(10px)}
+  .platter{filter:drop-shadow(0 9px 5px #75371b24)}
+  .pop{left:-4%;top:2%;width:12%;height:15%}
+  .seal{width:23.8%;right:-4.1%;top:-3.7%}
+  .seal>span{font-size:min(2.8vw,.78rem)}
+  .leaf{left:1%;bottom:-2%}
+  .chili{width:24%;bottom:2%;right:-6%}
+  .order{grid-row:4;width:100%;margin:0;max-width:30rem}
+  .order .shop-label:before{content:"";height:1px;background:#e6cda9;flex:1}
+  .shop-label{font-size:1rem;gap:.72rem;margin-bottom:.72rem}
+  .shop{min-height:3.25rem;border-radius:.9rem;font-size:1rem;gap:.46rem}
+  .shop svg{width:1.55rem;height:1.55rem}
+  .variants{padding-block:1.55rem 2.75rem}
+  .section-title{font-size:clamp(1.8rem,7.6vw,2.35rem)}
+  .products{margin-top:1.65rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.12rem .9rem}
+  .info{gap:.8rem}
+  .info strong{font-size:1.05rem}
+  .info span{font-size:.92rem}
+  .faq{padding-block:2.75rem 3rem}
+  .answers{margin-top:1rem}
+  .answers summary{font-size:1.05rem;gap:.75rem;padding:1rem .12rem}
+  .answers p{font-size:1rem;padding-right:1rem}
+  footer{flex-direction:column;justify-content:center}
+  .dialog-content{gap:1rem;padding:1.35rem;grid-template-columns:33% 1fr}
+  .detail-copy h2{font-size:1.55rem}
+  .detail-copy p{font-size:1rem}
+  .close{right:.6rem;top:.6rem}
+  #izin-piksel{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:32rem){
+  .bar .brand span span{display:block}
+  .bar .brand{font-size:1.05rem;line-height:1.08}
+  .bar .brand img{width:3rem}
+  .hero-grid{padding-top:1.72rem;row-gap:1.36rem}
+  .pitch p{font-size:1rem;max-width:23rem}
+  .hero .shops{display:grid;grid-template-columns:.9fr 1.15fr 1.07fr}
+  .order .shop{flex-direction:column;font-size:.96rem;gap:.3rem;min-height:4.6rem;padding:.7rem .12rem}
+  .order .shop svg{height:1.68rem;width:1.68rem}
+  .dialog-content{display:flex;flex-direction:column;align-items:stretch;padding:1.45rem 1.2rem}
+  .detail-photo{width:48%;max-width:10.5rem;align-self:center}
+  .detail-copy{text-align:center}
+  .detail-copy h2{font-size:1.52rem;padding:0}
+  .weight{margin-top:.35rem}
+  .detail-copy p{margin-top:.45rem}
+  .choose .shops{flex-direction:column;gap:.55rem}
+  .choose .shop{min-height:3rem;border-radius:.85rem}
+  .choose .shop-label:before{content:"";height:1px;background:#e6cda9;flex:1}
+  .stores-only .dialog-content{padding:2.7rem 1.5rem 1.5rem}
+  .stores-only .detail-copy h2{font-size:1.8rem}
+}
+@media(max-width:24.5rem){
+  .brand{gap:.35rem}
+  .bar .brand{font-size:.98rem}
+  .bar .brand img{width:2.6rem}
+  .bar{gap:.32rem}
+  .bar .buy{padding-inline:.6rem;font-size:.9rem}
+  .bar .buy svg{display:none}
+  .order .shop{font-size:.87rem}
+  .info strong{font-size:1rem}
+  .products{gap:.9rem .68rem}
+  .info{padding:.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important}
+}
+/* Potongan dekorasi mengikuti bentuk asli cabai dan daun. */
+.leaf,.chili{mix-blend-mode:normal;-webkit-mask:var(--shape) center/contain no-repeat;mask:var(--shape) center/contain no-repeat}
+.leaf{--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 231 214'%3E%3Cpath d='M18 189Q28 177 33 166Q12 100 74 39Q124 -13 202 21Q219 189 43 174L24 193Z'/%3E%3C/svg%3E")}
+.chili{--shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 475 244'%3E%3Cpath d='M15 107Q16 92 39 103Q177 198 312 123C348 97 368 65 404 79C435 82 460 22 445 17L439 19Q436 5 448 8C471 19 453 68 432 92Q426 98 422 117Q418 132 400 143C280 263 93 236 27 116Z'/%3E%3C/svg%3E")}
