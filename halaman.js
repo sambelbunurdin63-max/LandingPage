@@ -47,6 +47,46 @@
   window.addEventListener('resize', currentSection);
   currentSection();
 
+
+  //link varian
+  const linkVarian = {
+
+  // 1. Sambal Original
+  "original": {
+    shopee: "https://id.shp.ee/BMdr2E54",
+    tiktok_shop: "https://vt.tokopedia.com/t/ZS9aMw6rWssxG-4x4sj/",
+    tokopedia: "https://tk.tokopedia.com/ZSG5UEqpK/"
+  },
+
+  // 2. Sambal Cumi Mercon Bangsawan
+  "cumi-mercon": {
+    shopee: "https://id.shp.ee/Z8kv86pV",
+    tiktok_shop: "https://vt.tokopedia.com/t/ZS9aMwA1B2s3D-uE5OD/",
+    tokopedia: "https://tk.tokopedia.com/ZSG5yYnPk/"
+  },
+
+  // 3. Sambal Ijo Teri Jawara
+  "ijo-teri": {
+    shopee: "https://id.shp.ee/Xpjb5eWH",
+    tiktok_shop: "https://vt.tokopedia.com/t/ZS9aMwJDXaEhx-aDwie/",
+    tokopedia: "https://tk.tokopedia.com/ZSG5yhS6n/"
+  },
+
+  // 4. Sambal Teri Presiden
+  "teri-presiden": {
+    shopee: "https://id.shp.ee/6uPmjRUo",
+    tiktok_shop: "https://vt.tokopedia.com/t/ZS9aMwjo3CFJ9-G6Wdm/",
+    tokopedia: "https://tk.tokopedia.com/ZSG5yFCg3/"
+  },
+
+  // 5. Sambal Ijo Cumi Ningrat
+  "ijo-cumi": {
+    shopee: "https://id.shp.ee/xqAnhym1",
+    tiktok_shop: "https://vt.tokopedia.com/t/ZS9aMwkBmdDeU-td8pB/",
+    tokopedia: "https://tk.tokopedia.com/ZSG5ykqsY/"
+  }
+
+};
   // Salin tautan dari halaman utama supaya alamat toko hanya perlu diubah di satu tempat.
   const shops = one('.shops').cloneNode(true);
   one('.choose').append(shops);
@@ -55,7 +95,21 @@
       one('.detail-photo', dialog).src = one('img', card).src;
       one('#nama', dialog).textContent = one('strong', card).textContent;
       one('#rasa', dialog).textContent = card.dataset.rasa;
-      for (const shop of shops.children) shop.dataset.varian = card.dataset.id;
+      const varian = card.dataset.id;
+      for (const shop of shops.children) {
+  const marketplace = shop.dataset.marketplace;
+  const link = linkVarian[varian]?.[marketplace]?.trim();
+
+  shop.dataset.varian = varian;
+
+  if (link) {
+    shop.href = link;
+    shop.hidden = false;
+  } else {
+    shop.removeAttribute("href");
+    shop.hidden = true;
+  }
+}
       dialog.showModal();
       dialog.scrollTop = 0;
     });
@@ -72,7 +126,17 @@
     dialog.classList.add('stores-only');
     one('#nama', dialog).textContent = 'Pilih Toko';
     one('#rasa', dialog).textContent = 'Beli Sambel Bu Nurdin di toko pilihanmu.';
-    for (const shop of shops.children) delete shop.dataset.varian;
+    for (const shop of shops.children) {
+  const marketplace = shop.dataset.marketplace;
+
+  const linkUtama = document.querySelector(
+    `.order [data-marketplace="${marketplace}"]`
+  );
+
+  shop.href = linkUtama.href;
+  shop.hidden = false;
+  delete shop.dataset.varian;
+}
     dialog.showModal();
     dialog.scrollTop = 0;
   });
