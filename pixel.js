@@ -17,7 +17,12 @@
 
   const platforms = [meta && "Meta", tiktok && "TikTok"].filter(Boolean).join(" dan ");
   const key = "sbn:izin-iklan:v1:" + (meta ? metaId : "") + ":" + (tiktok ? tiktokId : "");
-  const stores = new Set(["shopee", "tiktok_shop", "tokopedia"]);
+  const stores = new Set([
+  "shopee",
+  "tiktok_shop",
+  "tokopedia",
+  "whatsapp"
+]);
   let consent = false;
   let metaStarted = false;
   let tiktokStarted = false;
@@ -115,7 +120,7 @@
   }
 
   text.textContent = "Izinkan kami memakai piksel " + platforms +
-    " untuk mengukur kunjungan dan klik ke toko? Anda tetap bisa belanja jika menolak.";
+  " untuk mengukur kunjungan dan klik ke toko atau WhatsApp? Anda tetap bisa belanja jika menolak.";
   preferences.setAttribute("aria-controls", banner.id);
   preferences.addEventListener("click", () => {
     banner.hidden = false;
@@ -136,8 +141,17 @@
     if (!link || !stores.has(link.dataset.marketplace)) return;
     const data = { marketplace: link.dataset.marketplace };
     if (link.dataset.varian) data.varian = link.dataset.varian;
-    if (metaStarted) attempt(() => window.fbq("trackCustom", "MarketplaceClick", data));
-    if (tiktokStarted) attempt(() => window.ttq.track("MarketplaceClick", data));
+   const eventName = data.marketplace === "whatsapp"
+  ? "WhatsAppClick"
+  : "MarketplaceClick";
+
+if (metaStarted) {
+  attempt(() => window.fbq("trackCustom", eventName, data));
+}
+
+if (tiktokStarted) {
+  attempt(() => window.ttq.track(eventName, data));
+}
   }
 
   document.addEventListener("click", trackClick);
